@@ -13,16 +13,40 @@ $event = 'smeserver-opendkim-update';
 
 foreach my $file (qw(
         /etc/systemd/system-preset/49-koozali.preset
+        /etc/opendkim.conf
+	/etc/opendkim/KeyTable
+	/etc/opendkim/SigningTable
+	/etc/opendkim/TrustedHosts
+	/etc/postfix/main.cf
 ))
 {
     templates2events( $file, $event );
 };
+
+
+foreach my $file (qw(
+        /etc/opendkim.conf
+        /etc/opendkim/KeyTable
+        /etc/opendkim/SigningTable
+        /etc/opendkim/TrustedHosts
+        /etc/postfix/main.cf
+))
+{
+    templates2events( $file, qw(email-update domain-create domain-delete ) );
+};
+
 #action needed in case we have a systemd unit
 event_link('systemd-default', $event, '10');
 event_link('systemd-reload', $event, '50');
 
+
 #services we might need to restart
-#event_services($event, 'xxxx' => 'restart', 'yyyy' => 'restart');
+event_services($event, 'opendkim' => 'restart', 'postfix' => 'restart');
+
+foreach my $event( qw(email-update domain-create domain-delete )) {
+
+event_services($event, 'opendkim' => 'restart');
+}
 
 #Backup contrib files
 # backup_includes("smeserver-opendkim", qw(

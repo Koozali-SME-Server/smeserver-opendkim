@@ -1,0 +1,25 @@
+{
+    my $port = $opendkim{TCPPort} || '8891';
+    my $canon = $opendkim{Canonicalization} || 'relaxed/simple';
+    my $mode = $opendkim{Mode} || 's';
+
+    $OUT .= "PidFile                 /run/opendkim/opendkim.pid\n";
+    $OUT .= "Mode                    $mode\n";
+    $OUT .= "Syslog                  yes\n";
+    $OUT .= "SyslogSuccess           yes\n";
+    $OUT .= "UserID                  opendkim:opendkim\n";
+    $OUT .= "UMask                   007\n";
+    $OUT .= "Socket                  inet:${port}\@127.0.0.1\n";
+    $OUT .= "Canonicalization        $canon\n";
+    $OUT .= "SignatureAlgorithm      rsa-sha256\n";
+    $OUT .= "SubDomains              no\n";
+    $OUT .= "AutoRestart             yes\n";
+    $OUT .= "AutoRestartRate         10/1M\n";
+    $OUT .= "KeyTable                refile:/etc/opendkim/KeyTable\n";
+    $OUT .= "SigningTable            refile:/etc/opendkim/SigningTable\n";
+    $OUT .= "ExternalIgnoreList      refile:/etc/opendkim/TrustedHosts\n";
+    $OUT .= "InternalHosts           refile:/etc/opendkim/TrustedHosts\n";
+    # to avoid resigning after qpsmtpd, alternative would be to add qpsmtpd master.cf line -o smtpd_milters= 
+    $OUT .= "MultipleSignatures      no\n";
+}
+

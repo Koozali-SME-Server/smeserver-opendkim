@@ -1,0 +1,28 @@
+{
+    use esmith::DomainsDB;
+    my $ddb = esmith::DomainsDB->open_ro();
+    my $dkim_dir = "/var/service/qpsmtpd/config/dkim";
+
+    foreach my $domain ($ddb->domains) {
+        my $dname = $domain->key;
+        my $priv = "$dkim_dir/$dname/private";
+        my $sel_file = "$dkim_dir/$dname/selector";
+
+        if (-f $priv && -f $sel_file) {
+            open(my $fh, '<', $sel_file);
+            chomp(my $selector = <$fh>);
+            close($fh);
+            $selector ||= 'default';
+            $OUT .= "${selector}._domainkey.${dname} ${dname}:${selector}:${priv}\n";
+        }
+    }
+
+    # Fallback sur une clé globale "default" si présente
+    if (-f "$dkim_dir/default/private" && -f "$dkim_dir/default/selector") {
+        open(my $fh, '<', "$dkim_dir/default/selector");
+        chomp(my $selector = <$fh>);
+        close($fh);
+        $selector ||= 'default';
+        $OUT .= "${selector}._domainkey.default *:${selector}:${dkim_dir}/default/private\n";
+    }
+}

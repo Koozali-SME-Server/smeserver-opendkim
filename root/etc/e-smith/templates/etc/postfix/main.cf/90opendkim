@@ -1,0 +1,11 @@
+{
+    my $status = $opendkim{status} || 'disabled';
+    my $port = $opendkim{TCPPort} || '8891';
+
+    if ($status eq 'enabled') {
+        $OUT .= "milter_protocol = 6\n";
+        $OUT .= "milter_default_action = accept\n";
+        $OUT .= "smtpd_milters = inet:127.0.0.1:$port\n";
+        $OUT .= "non_smtpd_milters = inet:127.0.0.1:$port\n";
+    }
+}

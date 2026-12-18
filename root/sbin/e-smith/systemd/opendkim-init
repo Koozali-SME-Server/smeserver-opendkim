@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dirty hack for SME11 should update qpsmtpd-init also
+chown qpsmtpd:qpsmtpd /home/e-smith/dkim_keys/*/private
+chmod 440 /home/e-smith/dkim_keys/*/private
