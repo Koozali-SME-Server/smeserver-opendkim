@@ -1,6 +1,6 @@
 %define name smeserver-opendkim
 %define version 1.0
-%define release 1
+%define release 2
 Summary: SME Server integration for OpenDKIM with Postfix
 Name: %{name}
 Version: %{version}
@@ -23,7 +23,7 @@ Integrates OpenDKIM into SME Server to sign outgoing Postfix messages
 reusing existing qpsmtpd DKIM keys and selectors.
 
 %changelog
-* Thu Dec 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-1.sme
+* Thu Dec 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 1.0-2.sme
 - first SME11 release [SME: 13924]
 
 %prep
@@ -40,15 +40,13 @@ rm -f %{name}-%{version}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
   --file /sbin/e-smith/systemd/opendkim-init 'attr(755,root,root)' \
 > %{name}-%{version}-filelist
-#echo "%doc COPYING"  >> %{name}-%{version}-filelist
-#--dir <dir> 'attr(755,user,grp)' \
-#--file <file> 'attr(755,root,root)' \
 
 %clean
 cd ..
 rm -rf %{name}-%{version}
 
 %pre
+
 
 %preun
 

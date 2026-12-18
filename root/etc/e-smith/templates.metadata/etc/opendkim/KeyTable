@@ -1,0 +1,3 @@
+UID="root"
+GID="opendkim"
+PERMS=0640
